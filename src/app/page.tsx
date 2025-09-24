@@ -1,103 +1,74 @@
-import Image from "next/image";
+"use client";
+import React, { useState } from "react";
 
-export default function Home() {
+const BooksHomePage: React.FC = () => {
+  const [page, setPage] = useState<"home" | "contact">("home");
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="min-h-screen bg-gradient-to-r from-black to-blue-500 text-white flex flex-col animate-fadeIn">
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
+      {/* Header */}
+      <header className="flex justify-end gap-6 py-6 px-8 bg-black/40 backdrop-blur-md shadow-md fixed w-full top-0 z-50">
+        <button
+          className={`px-5 py-2 rounded-lg font-semibold hover:bg-white/20 transition ${
+            page === "home" ? "bg-white/30" : ""
+          }`}
+          onClick={() => setPage("home")}
+        >
+          Home
+        </button>
+        <button
+          className={`px-5 py-2 rounded-lg font-semibold hover:bg-white/20 transition ${
+            page === "contact" ? "bg-white/30" : ""
+          }`}
+          onClick={() => setPage("contact")}
+        >
+          Contact
+        </button>
+      </header>
+
+      {/* Main Content */}
+      <main className="flex-1 flex flex-col items-center justify-center text-center px-6 pt-32 md:px-20 space-y-8">
+
+        {/* Home Page */}
+        {page === "home" && (
+          <>
+            <h1 className="text-5xl md:text-6xl font-bold mb-4 animate-bounce">
+              Welcome to BookVerse
+            </h1>
+            <p className="text-lg md:text-xl mb-6 max-w-3xl animate-fadeIn">
+              Discover thousands of amazing books, read reviews, and explore new worlds. 
+              Your next favorite read is just a click away!
+            </p>
+            <button className="bg-white text-red-600 font-bold px-8 py-3 rounded-full shadow-lg hover:bg-red-100 transition duration-300 animate-pulse">
+              Read Now
+            </button>
+          </>
+        )}
+
+        {/* Contact Page */}
+        {page === "contact" && (
+          <>
+            <h1 className="text-5xl md:text-6xl font-bold mb-4 animate-bounce">
+              Contact Us
+            </h1>
+            <p className="text-lg md:text-xl mb-4 max-w-3xl animate-fadeIn">
+              Have questions or need assistance? Reach out to us and we'll help you find your next great read.
+            </p>
+            <p className="text-lg md:text-xl max-w-3xl animate-fadeIn">
+              <strong>Email:</strong> support@bookverse.com
+            </p>
+            <p className="text-lg md:text-xl max-w-3xl animate-fadeIn">
+              <strong>Phone:</strong> +92 300 9876543
+            </p>
+            <button className="mt-6 bg-white text-blue-600 font-bold px-8 py-3 rounded-full shadow-lg hover:bg-blue-100 transition duration-300 animate-pulse">
+              Contact Now
+            </button>
+          </>
+        )}
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
     </div>
   );
-}
+};
+
+export default BooksHomePage;
